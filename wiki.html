@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Mousli Wiki</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📚 البحث والكتابة</h1>
+</header>
+
+<section class="container">
+
+  <div class="form">
+    <h2>➕ إضافة مقال</h2>
+    <input type="text" id="title" placeholder="عنوان المقال">
+    <textarea id="content" placeholder="اكتب المحتوى هنا..."></textarea>
+
+    <button onclick="addArticle()">نشر المقال</button>
+
+  </div>
+
+  <div class="articles">
+    <h2>📄 المقالات</h2>
+    <div id="list"></div>
+  </div>
+
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

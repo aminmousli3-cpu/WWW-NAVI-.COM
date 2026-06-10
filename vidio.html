@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نشر الفيديوهات</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5f5f5;
+}
+
+.header{
+    background:#c704f8;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:25px;
+}
+
+.container{
+    max-width:700px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    background:#9d04f5;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#8710f7;
+}
+
+video{
+    width:100%;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+.post{
+    background:white;
+    margin:20px auto;
+    max-width:700px;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 8px rgba(0,0,0,.15);
+}
+
+.post h2{
+    margin:5px 0;
+}
+
+.post p{
+    color:#555;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+🎥 صفحة نشر الفيديوهات
+</div>
+
+<div class="container">
+<input type="text" id="title" placeholder="عنوان الفيديو">
+
+<textarea id="desc" placeholder="اكتب وصف الفيديو"></textarea>
+
+<input type="file" id="videoFile" accept="video/*">
+
+<video id="preview" controls style="display:none;"></video>
+
+<button onclick="publishVideo()">
+نشر الفيديو
+</button>
+
+</div>
+
+<div id="posts"></div>
+
+<script>
+
+const fileInput=document.getElementById("videoFile");
+const preview=document.getElementById("preview");
+
+fileInput.onchange=function(){
+
+const file=this.files[0];
+
+if(file){
+
+preview.src=URL.createObjectURL(file);
+
+preview.style.display="block";
+
+}
+
+}
+
+function publishVideo(){
+
+const title=document.getElementById("title").value;
+const desc=document.getElementById("desc").value;
+const file=fileInput.files[0];
+
+if(!file){
+alert("اختر فيديو أولاً");
+return;
+}
+
+const url=URL.createObjectURL(file);
+
+const post=document.createElement("div");
+
+post.className="post";
+
+post.innerHTML=`
+<h2>${title}</h2>
+<p>${desc}</p>
+
+<video controls>
+<source src="${url}">
+</video>
+
+`;
+
+document.getElementById("posts").prepend(post);
+
+document.getElementById("title").value="";
+document.getElementById("desc").value="";
+fileInput.value="";
+preview.style.display="none";
+preview.src="";
+
+}
+
+</script>
+
+</body>
+</html>
